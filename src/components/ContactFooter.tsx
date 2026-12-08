@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 import {
   ArrowUpRight,
+  Check,
+  Copy,
   Mail,
   MapPin,
   MessageCircle,
@@ -28,6 +30,8 @@ export function ContactFooter() {
     SERVICES_LIST[0].shortTitle
   );
   const [organizationName, setOrganizationName] = useState("");
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedMessage, setCopiedMessage] = useState(false);
 
   const composedMessage = [
     "Olá, equipe Moriá Consultoria e Projetos!",
@@ -41,9 +45,26 @@ export function ContactFooter() {
     .join("\n");
 
   const whatsappHref = buildWhatsAppLink(composedMessage);
-  const mailtoHref = `mailto:${MORIA_CONTACT.email}?subject=${encodeURIComponent(
-    `Contato — ${selectedService}`
-  )}&body=${encodeURIComponent(composedMessage)}`;
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard?.writeText(MORIA_CONTACT.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      setCopiedEmail(false);
+    }
+  };
+
+  const handleCopyMessage = async () => {
+    try {
+      await navigator.clipboard?.writeText(composedMessage);
+      setCopiedMessage(true);
+      window.setTimeout(() => setCopiedMessage(false), 2000);
+    } catch {
+      setCopiedMessage(false);
+    }
+  };
 
   return (
     <footer
@@ -93,9 +114,11 @@ export function ContactFooter() {
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-[#0D223D]" />
                 </a>
 
-                <a
-                  href={`mailto:${MORIA_CONTACT.email}`}
-                  className="group flex items-center justify-between gap-3 rounded-[20px] border border-[#DFD7C4] bg-white px-4 py-3.5 transition-all hover:border-[#0D223D]"
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copiar endereço de e-mail"
+                  className="group flex w-full items-center justify-between gap-3 rounded-[20px] border border-[#DFD7C4] bg-white px-4 py-3.5 text-left transition-all hover:border-[#0D223D]"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EDE7DA] text-[#0D223D]">
@@ -103,15 +126,19 @@ export function ContactFooter() {
                     </span>
                     <div className="min-w-0">
                       <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#7D5B24]">
-                        E-mail
+                        {copiedEmail ? "E-mail copiado" : "E-mail"}
                       </span>
                       <span className="block break-all text-xs sm:text-sm font-medium text-[#0D223D]">
                         {MORIA_CONTACT.email}
                       </span>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#46576D]" />
-                </a>
+                  {copiedEmail ? (
+                    <Check className="h-4 w-4 shrink-0 text-[#8E6520]" />
+                  ) : (
+                    <Copy className="h-4 w-4 shrink-0 text-[#46576D]" />
+                  )}
+                </button>
 
                 <div className="flex items-center gap-3 rounded-[20px] border border-[#E5DEC9] bg-[#F4F0E8]/60 px-4 py-3.5">
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FBF9F5] border border-[#DFD7C4] text-[#B5873E]">
@@ -191,13 +218,20 @@ export function ContactFooter() {
                   <span>Enviar via WhatsApp</span>
                 </a>
 
-                <a
-                  href={mailtoHref}
+                <button
+                  type="button"
+                  onClick={handleCopyMessage}
                   className="inline-flex items-center gap-2 rounded-full border border-[#CDBE9F] bg-[#FBF9F5] px-5 py-3 text-sm font-semibold text-[#0D223D] transition-colors hover:bg-[#EDE7DA]"
                 >
-                  <Mail className="h-4 w-4 text-[#8E6520]" />
-                  <span>Abrir e-mail</span>
-                </a>
+                  {copiedMessage ? (
+                    <Check className="h-4 w-4 text-[#8E6520]" />
+                  ) : (
+                    <Copy className="h-4 w-4 text-[#8E6520]" />
+                  )}
+                  <span>
+                    {copiedMessage ? "Mensagem copiada" : "Copiar mensagem"}
+                  </span>
+                </button>
               </div>
             </div>
           </div>

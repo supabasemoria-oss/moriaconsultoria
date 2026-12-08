@@ -23,7 +23,7 @@ export function ImmersiveHero() {
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 920px"
-            className="object-cover object-[24%_28%] brightness-[0.98] contrast-[1.06] saturate-[0.94]"
+            className="object-cover object-[24%_22%] brightness-[0.98] contrast-[1.06] saturate-[0.94]"
           />
         </div>
 
